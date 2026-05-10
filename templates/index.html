@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Style-Guided Chapter Generator</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 900px; line-height: 1.5; }
+      textarea { width: 100%; min-height: 180px; }
+      .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-top: 1rem; }
+      .small { color: #666; font-size: 0.9rem; }
+      pre { white-space: pre-wrap; background: #f7f7f7; padding: 1rem; border-radius: 6px; }
+      button { padding: 0.7rem 1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Style-Guided Chapter Generator</h1>
+    <p class="small">
+      Upload writing samples and/or paste text to build a style profile, then generate a new chapter draft inspired by those patterns.
+      This app is designed for creative assistance, not impersonation.
+    </p>
+
+    <form action="/generate" method="post" enctype="multipart/form-data">
+      <label><strong>Paste writing samples</strong></label>
+      <textarea name="writing_text" placeholder="Paste your sample text here..."></textarea>
+
+      <div style="margin-top: 1rem;">
+        <label><strong>Upload .txt samples</strong></label><br />
+        <input type="file" name="files" accept=".txt" multiple />
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <label><strong>Chapter prompt</strong></label>
+        <input type="text" name="chapter_prompt" style="width: 100%; padding: 0.5rem;" value="A turning point" />
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <button type="submit">Build profile + Generate draft</button>
+      </div>
+    </form>
+
+    {% if result %}
+      <div class="card"><strong>{{ result }}</strong></div>
+    {% endif %}
+
+    {% if profile %}
+      <div class="card">
+        <h3>Style Profile</h3>
+        <ul>
+          <li>Sentences: {{ profile.sentence_count }}</li>
+          <li>Words: {{ profile.word_count }}</li>
+          <li>Avg sentence length: {{ profile.avg_sentence_len }}</li>
+          <li>Lexical diversity: {{ profile.lexical_diversity }}</li>
+          <li>Frequent words: {{ profile.frequent_words }}</li>
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if draft %}
+      <div class="card">
+        <h3>Generated Chapter Draft</h3>
+        <pre>{{ draft }}</pre>
+      </div>
+    {% endif %}
+  </body>
+</html>
